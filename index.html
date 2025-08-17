@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ChronoFlow - Modern time tracking application with beautiful analytics, job management, and professional reporting. Master your productivity workflow.">
+    <meta name="keywords" content="time tracking, productivity, work hours, analytics, reporting, freelancer, time management">
+    <meta name="author" content="ChronoFlow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ChronoFlow - Time Tracking Made Simple">
+    <meta property="og:description" content="Modern time tracking application with beautiful analytics, job management, and professional reporting capabilities.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="ChronoFlow - Time Tracking Made Simple">
+    <meta property="twitter:description" content="Modern time tracking application with beautiful analytics, job management, and professional reporting capabilities.">
+    
+    <title>ChronoFlow - Time Tracking Made Simple</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-panel">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-stopwatch"></i> ChronoFlow</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <button class="nav-item active" data-tab="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-tab="current-session">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Current Session</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-tab="add-entry">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Add Manual Entry</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-tab="add-topic">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Add Topic/Job</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-tab="analytics">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-tab="entries">
+                            <i class="fas fa-history"></i>
+                            <span>All Entries</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-item" data-tab="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <div class="user-info">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <div class="tab-content active" id="dashboard">
+                    <div class="dashboard-grid">
+                        <!-- Quick Stats -->
+                        <div class="card stats-overview">
+                            <h3>Today's Overview</h3>
+                            <div class="quick-stats">
+                                <div class="quick-stat">
+                                    <span class="stat-value" id="dashTodayHours">0h 0m</span>
+                                    <span class="stat-label">Hours Today</span>
+                                </div>
+                                <div class="quick-stat">
+                                    <span class="stat-value" id="dashWeekHours">0h 0m</span>
+                                    <span class="stat-label">This Week</span>
+                                </div>
+                                <div class="quick-stat">
+                                    <span class="stat-value" id="dashMonthHours">0h 0m</span>
+                                    <span class="stat-label">This Month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Timer -->
+                        <div class="card quick-timer">
+                            <h3>Quick Start</h3>
+                            <div class="timer-display-small">
+                                <span id="dashCurrentTime">00:00:00</span>
+                            </div>
+                            <div class="quick-controls">
+                                <button id="dashStartBtn" class="btn btn-primary btn-small">Start</button>
+                                <button id="dashStopBtn" class="btn btn-danger btn-small" disabled>Stop</button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div id="dashRecentEntries" class="recent-list">
+                                <p class="no-data">No recent activity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Session Tab -->
+                <div class="tab-content" id="current-session">
+                    <div class="card session-card">
+                        <h2><i class="fas fa-play-circle"></i> Current Session</h2>
+                        <div class="timer-display">
+                            <span id="currentTime">00:00:00</span>
+                        </div>
+                        <div class="session-controls">
+                            <button id="startBtn" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Start
+                            </button>
+                            <button id="pauseBtn" class="btn btn-warning" disabled>
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button id="stopBtn" class="btn btn-danger" disabled>
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                        </div>
+                        <div class="session-info">
+                            <input type="text" id="taskDescription" placeholder="What are you working on?" class="task-input">
+                            <div class="topic-selector">
+                                <label for="sessionJobTopic">Job/Topic:</label>
+                                <select id="sessionJobTopic" class="topic-select">
+                                    <option value="">Select a job/topic</option>
+                                    <!-- Will be populated by JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Manual Entry Tab -->
+                <div class="tab-content" id="add-entry">
+                    <div class="card">
+                        <h2><i class="fas fa-plus-circle"></i> Add Manual Entry</h2>
+                        <form id="manualEntryForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="entryDate">Date:</label>
+                                    <input type="date" id="entryDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="startTime">Start Time:</label>
+                                    <input type="time" id="startTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="endTime">End Time:</label>
+                                    <input type="time" id="endTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="manualTaskDescription">Task Description:</label>
+                                <textarea id="manualTaskDescription" placeholder="What did you work on?" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="manualJobTopic">Job/Topic:</label>
+                                <select id="manualJobTopic" required>
+                                    <option value="">Select a job/topic</option>
+                                    <!-- Will be populated by JavaScript -->
+                                </select>
+                                <button type="button" class="btn btn-secondary btn-small" id="addNewTopicFromEntry" style="margin-top: 10px;">
+                                    <i class="fas fa-plus"></i> Add New Topic
+                                </button>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Entry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Add Topic/Job Tab -->
+                <div class="tab-content" id="add-topic">
+                    <div class="card">
+                        <h2><i class="fas fa-briefcase"></i> Manage Job Topics</h2>
+                        
+                        <!-- Add New Topic Form -->
+                        <div class="topic-form-section">
+                            <h3>Add New Topic</h3>
+                            <form id="addTopicForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="topicName">Topic Name:</label>
+                                        <input type="text" id="topicName" placeholder="e.g., Website Development" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="topicCategory">Category:</label>
+                                        <select id="topicCategory" required>
+                                            <option value="">Select category</option>
+                                            <option value="Development">Development</option>
+                                            <option value="Design">Design</option>
+                                            <option value="Marketing">Marketing</option>
+                                            <option value="Administration">Administration</option>
+                                            <option value="Support">Support</option>
+                                            <option value="Research">Research</option>
+                                            <option value="Training">Training</option>
+                                            <option value="Meeting">Meeting</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="topicColor">Color:</label>
+                                        <input type="color" id="topicColor" value="#667eea" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="topicDescription">Description (optional):</label>
+                                    <textarea id="topicDescription" placeholder="Brief description of this job/topic" rows="2"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add Topic
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Existing Topics List -->
+                        <div class="topics-list-section">
+                            <h3>Existing Topics</h3>
+                            <div id="topicsList" class="topics-container">
+                                <p class="no-data">No topics created yet. Add your first topic above!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div class="tab-content" id="analytics">
+                    <div class="analytics-grid">
+                        <!-- Statistics Cards -->
+                        <div class="card stats-card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-chart-bar"></i> Statistics</h2>
+                                <button id="shareAnalyticsBtn" class="btn btn-primary">
+                                    <i class="fas fa-share-alt"></i> Share Weekly Report
+                                </button>
+                            </div>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">Today</span>
+                                    <span class="stat-value" id="todayHours">0h 0m</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">This Week</span>
+                                    <span class="stat-value" id="weekHours">0h 0m</span>
+                                    <span class="stat-detail" id="weekDetail">Week of Aug 4-10, 2025</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">This Month</span>
+                                    <span class="stat-value" id="monthHours">0h 0m</span>
+                                    <span class="stat-detail" id="monthDetail">August 2025</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Entries</span>
+                                    <span class="stat-value" id="totalEntries">0</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Weekly Breakdown -->
+                            <div class="weekly-breakdown" id="weeklyBreakdown">
+                                <h3><i class="fas fa-calendar-week"></i> Weekly Breakdown</h3>
+                                <div class="week-days" id="weekDays">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Entries Tab -->
+                <div class="tab-content" id="entries">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-history"></i> All Entries</h2>
+                            <div class="filter-controls">
+                                <select id="timeFilter" class="filter-select">
+                                    <option value="all">All Time</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="year">This Year</option>
+                                </select>
+                                <button id="toggleEntriesBtn" class="btn btn-secondary btn-toggle">
+                                    <i class="fas fa-chevron-up"></i> Hide
+                                </button>
+                            </div>
+                        </div>
+                        <div class="entries-content" id="entriesContent">
+                            <div class="entries-stats">
+                                <div class="entry-summary">
+                                    <span>Showing <strong id="filteredCount">0</strong> entries</span>
+                                    <span>Total: <strong id="filteredTotal">0h 0m</strong></span>
+                                </div>
+                            </div>
+                            <div class="entries-container" id="entriesContainer">
+                                <p class="no-entries">No entries yet. Start tracking your time!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="settings">
+                    <div class="card">
+                        <h2><i class="fas fa-cog"></i> Settings</h2>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <h3>Data Management</h3>
+                                <div class="setting-item">
+                                    <button id="clearBtn" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i> Clear All Data
+                                    </button>
+                                    <p class="setting-description">Permanently delete all work hour entries</p>
+                                </div>
+                                <div class="setting-item">
+                                    <button id="importBtn" class="btn btn-secondary">
+                                        <i class="fas fa-upload"></i> Import Data
+                                    </button>
+                                    <p class="setting-description">Import work hours from a JSON file</p>
+                                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <h3>Preferences</h3>
+                                <div class="setting-item">
+                                    <label class="setting-toggle">
+                                        <input type="checkbox" id="darkMode">
+                                        <span class="setting-label">Dark mode</span>
+                                    </label>
+                                    <p class="setting-description">Switch between light and dark theme</p>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-toggle">
+                                        <input type="checkbox" id="autoSave" checked>
+                                        <span class="setting-label">Auto-save sessions</span>
+                                    </label>
+                                    <p class="setting-description">Automatically save work sessions</p>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-toggle">
+                                        <input type="checkbox" id="notifications" checked>
+                                        <span class="setting-label">Show notifications</span>
+                                    </label>
+                                    <p class="setting-description">Get notified when sessions start/stop</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden canvas for generating weekly report image -->
+    <canvas id="weeklyReportCanvas" width="800" height="600" style="display: none;"></canvas>
+
+    <!-- Weekly Report Preview Modal -->
+    <div id="weeklyReportModal" class="edit-form-overlay" style="display: none;">
+        <div class="edit-form-container" style="max-width: 900px;">
+            <h3><i class="fas fa-share-alt"></i> Weekly Work Report</h3>
+            <div id="reportPreview" style="text-align: center; margin: 20px 0;">
+                <img id="reportImage" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" />
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="tracker.downloadWeeklyReport()">
+                    <i class="fas fa-download"></i> Download Image
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="tracker.closeReportModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
