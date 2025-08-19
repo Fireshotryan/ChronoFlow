@@ -20,6 +20,7 @@ class WorkHoursTracker {
         this.updateDashboard();
         this.populateJobTopicsDropdowns();
         this.initializeDarkMode();
+        this.initializeMobileFeatures();
         
         // Set today's date as default
         document.getElementById('entryDate').value = this.formatDateString(new Date());
@@ -1652,6 +1653,132 @@ class WorkHoursTracker {
     
     closeReportModal() {
         this.elements.weeklyReportModal.style.display = 'none';
+    }
+    
+    // Mobile-specific features and optimizations
+    initializeMobileFeatures() {
+        // Detect if user is on a mobile device
+        this.isMobile = window.innerWidth <= 768;
+        
+        // Handle orientation changes
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                this.handleOrientationChange();
+            }, 100);
+        });
+        
+        // Handle window resize for responsive breakpoints
+        window.addEventListener('resize', () => {
+            const wasMobile = this.isMobile;
+            this.isMobile = window.innerWidth <= 768;
+            
+            if (wasMobile !== this.isMobile) {
+                this.handleResponsiveChange();
+            }
+        });
+        
+        // Improve touch scrolling for mobile
+        if (this.isMobile) {
+            this.optimizeForMobile();
+        }
+        
+        // Add mobile-specific event listeners
+        this.addMobileEventListeners();
+    }
+    
+    handleOrientationChange() {
+        // Recalculate layouts after orientation change
+        this.updateDisplay();
+        this.updateDashboard();
+        
+        // Ensure proper focus management
+        if (document.activeElement && document.activeElement.blur) {
+            document.activeElement.blur();
+        }
+    }
+    
+    handleResponsiveChange() {
+        // Update display when switching between mobile/desktop
+        this.updateDisplay();
+        this.updateStats();
+        this.updateDashboard();
+        
+        // Optimize navigation for current screen size
+        if (this.isMobile) {
+            this.optimizeForMobile();
+        }
+    }
+    
+    optimizeForMobile() {
+        // Ensure sidebar navigation is optimized for mobile
+        const sidebarNav = document.querySelector('.sidebar-nav ul');
+        if (sidebarNav) {
+            // Enable smooth scrolling
+            sidebarNav.style.scrollBehavior = 'smooth';
+        }
+        
+        // Optimize entry containers for touch scrolling
+        const entriesContainer = document.getElementById('entriesContainer');
+        if (entriesContainer) {
+            entriesContainer.style.webkitOverflowScrolling = 'touch';
+        }
+        
+        // Optimize recent entries for mobile
+        const recentList = document.querySelector('.recent-list');
+        if (recentList) {
+            recentList.style.webkitOverflowScrolling = 'touch';
+        }
+    }
+    
+    addMobileEventListeners() {
+        // Prevent zoom on double-tap for specific elements
+        const preventZoomElements = document.querySelectorAll('.btn, .nav-item');
+        preventZoomElements.forEach(element => {
+            element.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                element.click();
+            });
+        });
+        
+        // Handle mobile keyboard visibility
+        if (this.isMobile) {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    setTimeout(() => {
+                        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                });
+            });
+        }
+        
+        // Add swipe gesture for navigation (basic implementation)
+        let touchStartX = null;
+        let touchStartY = null;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            if (!touchStartX || !touchStartY) return;
+            
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+            
+            // Only trigger swipe if horizontal movement is significant and vertical is minimal
+            if (Math.abs(deltaX) > 100 && Math.abs(deltaY) < 50) {
+                // You could implement tab switching here if desired
+                // For now, we'll keep it simple
+            }
+            
+            touchStartX = null;
+            touchStartY = null;
+        });
     }
 }
 
