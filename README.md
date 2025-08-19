@@ -43,7 +43,7 @@ A modern, feature-rich time tracking application with beautiful analytics, job/t
 
 ## 🚀 Live Demo
 
-[**Try ChronoFlow now on GitHub Pages →**](https://yourusername.github.io/chronoflow)
+[**Try ChronoFlow now on GitHub Pages →**](https://fireshotryan.github.io/ChronoFlow/)
 
 ## 📱 Screenshots
 
